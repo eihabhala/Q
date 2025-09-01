@@ -1,0 +1,23 @@
+# Unified Project Requirements
+# This file includes requirements for both Neovim setup and DoDo app
+
+# DoDo app requirements (these should be installed in the virtual environment)
+# Note: These are duplicated from dodo-app/requirements.txt for reference
+# The actual installation should use the dodo-app/requirements.txt file
+
+# Core requirements
+requests>=2.25.1
+click>=7.0
+pyyaml>=5.4.1
+python-dotenv>=0.15.0
+
+# Security requirements
+cryptography>=3.4.7
+
+# Testing requirements
+pytest>=6.2.2
+pytest-cov>=2.11.1
+
+# Additional requirements for enhanced features
+openai>=0.27.0
+anthropic>=0.3.0

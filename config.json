@@ -1,0 +1,17 @@
+{
+    "project_name": "Unified Neovim + DoDo Project",
+    "version": "1.0.0",
+    "description": "A unified project combining Neovim configuration with the DoDo application",
+    "neovim": {
+        "config_path": "./nvim-config/nvim",
+        "install_if_missing": true
+    },
+    "dodo_app": {
+        "path": "./dodo-app",
+        "virtual_env": "./scripts/dodo-env"
+    },
+    "scripts": {
+        "setup": "./scripts/setup.sh",
+        "launch": "./scripts/launch.sh"
+    }
+}

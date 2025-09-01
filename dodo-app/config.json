@@ -1,0 +1,17 @@
+{
+  "OPENAI_API_KEY": "YOUR_OPENAI_API_KEY_HERE",
+  "cli_paths": {
+    "github_path": "gh",
+    "cntb_path": "/home/eboalking/.cntb/bin/cntb",
+    "koyeb_path": "/home/eboalking/.koyeb/bin/koyeb",
+    "trae_cli_path": "/home/eboalking/trae-agent/.venv/bin/trae-cli"
+  },
+  "colors": {
+    "main_title": "95",
+    "info": "93",
+    "prompt": "96",
+    "output": "92",
+    "error": "91",
+    "model_selection": "94"
+  }
+}
