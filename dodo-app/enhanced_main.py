@@ -115,10 +115,12 @@ class DoDo:
   • \033[{colors.get('info', '93')}m:security\033[0m - Security status
   • \033[{colors.get('info', '93')}m:analytics\033[0m - Usage analytics
   • \033[{colors.get('info', '93')}m:clis\033[0m - Available CLI integrations
-  • \033[{colors.get('info', '93')}m:multi\033[0m - Multi-line input mode
+  • \033[{colors.get('info', '93')}m:mu\033[0m - Multi-line input mode
+  • \033[{colors.get('info', '93')}m:q\033[0m - Qoder CLI integration
+  • \033[{colors.get('info', '93')}m:plombier\033[0m - Show French plumber ASCII art
   • \033[{colors.get('info', '93')}mexit\033[0m - Exit application
 
-\033[{colors.get('info', '93')}mCLI Shortcuts:\033[0m :c (contabo), :k (koyeb), :t (trae), :d (docker), :g (git)
+\033[{colors.get('info', '93')}mCLI Shortcuts:\033[0m :c (contabo), :k (koyeb), :t (trae), :d (docker), :g (git), :q (qoder)
 """
         print(banner)
     
@@ -199,6 +201,24 @@ class DoDo:
             self.show_cli_status()
             return True
         
+        # Change :multi to :mu
+        elif user_input == ':mu':
+            user_input = self._handle_multiline_input()
+            if user_input:
+                self.execute_command(user_input)
+            return True
+        
+        # Add :q command for qoder-cli
+        elif user_input.startswith(':q '):
+            qoder_command = user_input[3:].strip()
+            self._execute_qoder_cli(qoder_command)
+            return True
+        
+        # Add :plombier command to show ASCII art
+        elif user_input == ':plombier':
+            self._show_plombier_ascii()
+            return True
+        
         elif user_input.startswith(':template '):
             template_name, params = self.parse_template_command(user_input)
             if template_name:
@@ -240,7 +260,9 @@ class DoDo:
   :security          - Show security status
   :analytics         - Show usage analytics
   :clis              - Show CLI integrations
-  :multi             - Enter multi-line mode
+  :mu                - Enter multi-line mode
+  :q <command>       - Execute qoder-cli command
+  :plombier          - Show ASCII art for French plumber
 
 \033[{colors.get('info', '93')}mTemplate Usage:\033[0m
   :template <name> param1=value1 param2=value2
@@ -254,6 +276,7 @@ class DoDo:
   :t <command>       - Trae CLI
   :d <command>       - Docker CLI
   :g <command>       - Git CLI
+  :q <command>       - Qoder CLI
 
 \033[{colors.get('info', '93')}mSecurity Features:\033[0m
   • All commands are validated for safety
@@ -624,6 +647,69 @@ class DoDo:
         
         print(f"\033[{colors.get('main_title', '95')}m\n👋 Thank you for using DoDo AI Terminal Control!\033[0m")
         print(f"\033[{colors.get('info', '93')}mSession duration: {datetime.now() - self.context['session_start']}\033[0m")
+
+    def _show_plombier_ascii(self):
+        """Display ASCII art for 'plombier' (French for plumber)"""
+        colors = self.config.get('colors', {})
+        ascii_art = f"""\033[{colors.get('main_title', '95')}m
+  _____ _                                
+ |  __ | |                               
+ | |__) | | ___   _ _ __ ___   ___  ___ 
+ |  ___/| |/ / | | | '_ ` _ \ / _ \/ __|
+ | |    |   <| |_| | | | | | |  __/\__ \\
+ |_|    |_| \\\\__,_|_| |_| |_|\\___||___/
+                                         
+\033[0m
+\033[{colors.get('info', '93')}mPlombier (French for Plumber)\033[0m
+
+\033[{colors.get('output', '92')}m
+    .--.      .--.
+   /    \    /    \\
+  |      |  |      |
+  \    /    \    /
+   '--'      '--'
+   /.-.\    /.-.\\
+  ( (o) )  ( (o) )
+   '-`-'    '-`-'
+   
+   \\___/
+   |___|
+\033[0m
+"""
+        print(ascii_art)
+    
+    def _execute_qoder_cli(self, command: str):
+        r"""Execute qoder-cli command."""
+        colors = self.config.get('colors', {})
+        try:
+            import shlex
+            import subprocess
+            
+            # Split the command into arguments
+            args = shlex.split(command)
+            
+            # Execute qoder-cli with the provided arguments
+            result = subprocess.run(
+                ['qoder-cli'] + args,
+                capture_output=True,
+                text=True,
+                timeout=self.config.get('security.command_timeout', 30)
+            )
+            
+            if result.stdout:
+                print(f"\033[{colors.get('output', '92')}mOutput:\033[0m")
+                print(f"\033[{colors.get('output', '92')}m{result.stdout}\033[0m")
+            
+            if result.stderr:
+                print(f"\033[{colors.get('error', '91')}mErrors:\033[0m")
+                print(f"\033[{colors.get('error', '91')}m{result.stderr}\033[0m")
+                
+        except subprocess.TimeoutExpired:
+            print(f"\033[{colors.get('error', '91')}mError: Command timed out\033[0m")
+        except FileNotFoundError:
+            print(f"\033[{colors.get('error', '91')}mError: qoder-cli not found. Please install qoder-cli.\033[0m")
+        except Exception as e:
+            print(f"\033[{colors.get('error', '91')}mError executing qoder-cli command: {str(e)}\033[0m")
 
 def main():
     """Main entry point"""
