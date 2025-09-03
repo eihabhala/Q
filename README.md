@@ -35,12 +35,14 @@ Based on the nvimdronat repository, this provides a complete Neovim configuratio
 - IDE-like features
 
 ### DoDo Application
-Based on the DoDo repository, this provides:
-- Task management
-- Command execution
-- Configuration management
-- Security features
-- Plugin system
+Advanced AI-powered terminal control system providing:
+- **Multi-Model AI Support**: OpenAI GPT, Anthropic Claude, Google Gemini, local models via Ollama
+- **Intelligent Command Generation**: Natural language to shell commands
+- **Security Layer**: Command validation and dangerous operation prevention
+- **CLI Integrations**: GitHub, Contabo, Koyeb, Trae CLI support
+- **Analytics & Monitoring**: Usage tracking and performance optimization
+- **Plugin System**: Extensible architecture for custom integrations
+- **Session Management**: Context-aware conversations with command history
 
 ## Usage
 

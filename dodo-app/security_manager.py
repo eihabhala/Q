@@ -2,18 +2,62 @@ import re
 import logging
 import hashlib
 import time
-from typing import List, Dict, Tuple, Optional
+import os
+import json
+import hmac
+import secrets
+import subprocess
+import psutil
+import threading
+from typing import List, Dict, Tuple, Optional, Set, Any
 from datetime import datetime, timedelta
+from cryptography.fernet import Fernet
+from cryptography.hazmat.primitives import hashes
+from cryptography.hazmat.primitives.kdf.pbkdf2 import PBKDF2HMAC
+from cryptography.hazmat.primitives.asymmetric import rsa, padding
+from cryptography.hazmat.primitives import serialization
+import base64
+import ipaddress
+from collections import defaultdict, deque
+import sqlite3
 
 class SecurityManager:
-    """Advanced security management for DoDo AI Terminal Control"""
+    """Ultra-secure management system for DoDo AI Terminal Control"""
     
     def __init__(self, config_manager):
         self.config = config_manager
-        self.command_history = []
-        self.rate_limits = {}
+        self.command_history = deque(maxlen=10000)
+        self.rate_limits = defaultdict(lambda: {'count': 0, 'window_start': time.time()})
         self.blocked_patterns = self._load_dangerous_patterns()
         self.session_start = datetime.now()
+        self.session_id = self._generate_session_id()
+        
+        # Advanced security features
+        self.threat_scores = defaultdict(float)
+        self.ip_reputation = {}
+        self.failed_attempts = defaultdict(int)
+        self.active_sessions = {}
+        self.command_whitelist = set()
+        self.user_permissions = {}
+        self.security_events = deque(maxlen=50000)
+        self.honeypots = set()
+        self.intrusion_detection = True
+        
+        # Encryption and keys
+        self.master_key = self._get_or_create_master_key()
+        self.session_keys = {}
+        self.api_key_encryption = Fernet(self.master_key)
+        
+        # Monitoring and alerting
+        self.monitoring_thread = None
+        self.alert_thresholds = self._load_alert_thresholds()
+        self.quarantine_list = set()
+        
+        # Database for forensics
+        self._init_security_database()
+        
+        # Start security monitoring
+        self._start_security_monitoring()
         
     def _load_dangerous_patterns(self) -> List[str]:
         """Load dangerous command patterns"""

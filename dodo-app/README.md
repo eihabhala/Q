@@ -23,12 +23,52 @@ This enhanced version of the AI Terminal Control includes the following features
 
 1.  Create a Python virtual environment and activate it.
 2.  Install dependencies: `pip install -r requirements.txt`
-3.  Create a `config.json` file with your OpenAI API key:
-    ```json
-    {
-      "OPENAI_API_KEY": "YOUR_API_KEY"
-    }
-    ```
+3.  Configure API keys in `config.json` or create a `.env` file:
+
+### Option 1: config.json
+```json
+{
+  "OPENAI_API_KEY": "your_openai_api_key",
+  "ANTHROPIC_API_KEY": "your_anthropic_api_key",
+  "GOOGLE_API_KEY": "your_google_api_key",
+  "HUGGINGFACE_API_KEY": "your_huggingface_api_key"
+}
+```
+
+### Option 2: .env file (recommended)
+```bash
+cp .env.example .env
+# Edit .env with your API keys
+```
+
+### Supported AI Models
+
+#### OpenAI Models
+- **GPT-4o**: Most advanced with multimodal capabilities
+- **GPT-4o Mini**: Fast and efficient for general commands
+- **GPT-3.5 Turbo**: Cost-effective for simple tasks
+
+#### Anthropic Claude Models
+- **Claude 3.5 Sonnet**: Most advanced reasoning capabilities
+- **Claude 3 Opus**: Most powerful for complex tasks
+- **Claude 3 Sonnet**: Balanced performance
+- **Claude 3 Haiku**: Fast and lightweight
+
+#### Google Gemini Models
+- **Gemini 1.5 Pro**: Large context window (2M tokens)
+- **Gemini 1.5 Flash**: Fast and efficient
+- **Gemini Pro**: Standard model for general tasks
+
+#### Local Models (via Ollama)
+- **Llama 3.2**: Latest with improved capabilities
+- **Code Llama**: Specialized for programming
+- **Mistral 7B**: Efficient open-source model
+- **Phi-3**: Microsoft's compact model
+- **Qwen 2.5**: Multilingual capabilities
+
+#### Hugging Face Models
+- **DialoGPT**: Conversational AI
+- **StarCoder2**: Advanced code generation
 
 ## Usage Walkthrough
 

@@ -1,10 +1,52 @@
 {
   "OPENAI_API_KEY": "YOUR_OPENAI_API_KEY_HERE",
+  "ANTHROPIC_API_KEY": "YOUR_ANTHROPIC_API_KEY_HERE",
+  "GOOGLE_API_KEY": "YOUR_GOOGLE_API_KEY_HERE",
+  "HUGGINGFACE_API_KEY": "YOUR_HUGGINGFACE_API_KEY_HERE",
+  "LOCAL_MODEL_ENDPOINT": "http://localhost:11434",
+  "LOCAL_MODEL_NAME": "llama3.2",
+  "default_model": "gpt-4o-mini",
+  "model_preferences": {
+    "general": "gpt-4o-mini",
+    "complex": "claude-3-5-sonnet-20241022",
+    "fast": "gemini-1.5-flash",
+    "local": "llama3.2",
+    "analysis": "claude-3-opus-20240229",
+    "code": "codellama",
+    "multimodal": "gemini-1.5-pro",
+    "creative": "claude-3-opus-20240229",
+    "cost_effective": "gpt-3.5-turbo",
+    "large_context": "gemini-1.5-pro"
+  },
   "cli_paths": {
     "github_path": "gh",
     "cntb_path": "/home/eboalking/.cntb/bin/cntb",
     "koyeb_path": "/home/eboalking/.koyeb/bin/koyeb",
     "trae_cli_path": "/home/eboalking/trae-agent/.venv/bin/trae-cli"
+  },
+  "security": {
+    "max_command_length": 1000,
+    "dangerous_commands_enabled": false,
+    "command_timeout": 30,
+    "max_retries": 3,
+    "require_confirmation": true
+  },
+  "logging": {
+    "log_level": "INFO",
+    "log_file": "dodo.log",
+    "chat_journal_path": "chat_journal.txt",
+    "analytics_enabled": true
+  },
+  "performance": {
+    "cache_enabled": true,
+    "cache_expiry": 3600,
+    "rate_limit": 60,
+    "concurrent_requests": 5
+  },
+  "ui": {
+    "theme": "dark",
+    "animation_enabled": true,
+    "sound_enabled": false
   },
   "colors": {
     "main_title": "95",
